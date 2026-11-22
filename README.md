@@ -49,6 +49,7 @@ la commande à lancer.
 | `/sumoz-analyze <fichier>` | Note un article sur 100 et liste les corrections |
 | `/sumoz-rewrite <fichier>` | Réécrit et optimise un article existant |
 | `/sumoz-rater <url ou fichier>` | Note une page à la manière d'un Quality Rater |
+| `/sumoz-rater-sitemap <url du sitemap>` | Note les pages d'un sitemap et livre un classeur Excel |
 | `/sumoz-brief <sujet>` | Prépare un brief de contenu |
 | `/sumoz-strategy` | Construit une stratégie éditoriale |
 
@@ -60,8 +61,19 @@ La liste complète :
 
 ## Mise à jour
 
-Téléchargez la nouvelle version de `sumoz.exe` et relancez
-`.\sumoz.exe install`, puis redémarrez Claude Code.
+À partir de la version 0.1.2, une commande suffit :
+
+```powershell
+& "$env:USERPROFILE\.claude\skills\sumoz\bin\sumoz.exe" update
+```
+
+Elle télécharge la dernière version, vérifie son empreinte, l'installe, puis
+vous demande de redémarrer Claude Code. Ajoutez `--check` pour seulement savoir
+si une nouvelle version existe. La mise à jour n'est jamais automatique.
+
+Depuis une version plus ancienne (0.1.0 ou 0.1.1), téléchargez la nouvelle
+version de `sumoz.exe` et relancez `.\sumoz.exe install`, puis redémarrez
+Claude Code.
 
 ## Désinstallation
 
