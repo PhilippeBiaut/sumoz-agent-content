@@ -1,0 +1,89 @@
+# Sumoz Agent Content
+
+Une suite de commandes `/sumoz-*` pour Claude Code : écrire, améliorer, vérifier
+et planifier du contenu de blog. Un seul fichier à télécharger, rien d'autre à
+installer.
+
+## Ce qu'il vous faut
+
+- Windows 64 bits (10 ou 11).
+- [Claude Code](https://claude.com/claude-code) déjà installé.
+
+## Installation
+
+1. Téléchargez `sumoz.exe` depuis la page
+   [Releases](../../releases/latest).
+2. Ouvrez PowerShell dans le dossier où se trouve le fichier, puis lancez :
+
+   ```powershell
+   .\sumoz.exe install
+   ```
+
+3. Redémarrez Claude Code.
+
+Au premier lancement, Windows peut afficher « Windows a protégé votre
+ordinateur », parce que le fichier n'est pas signé. Cliquez sur
+« Informations complémentaires », puis « Exécuter quand même ».
+
+L'installation copie 35 skills et 5 agents dans votre profil Claude
+(`%USERPROFILE%\.claude`). Elle ne touche à aucun fichier qu'elle n'a pas
+elle-même installé.
+
+## Premier pas
+
+Dans Claude Code, tapez :
+
+```
+/sumoz-help
+```
+
+Le guide vérifie l'installation, vous pose quelques questions et vous propose
+la commande à lancer.
+
+## Quelques commandes
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| `/sumoz-help` | Guide de première utilisation |
+| `/sumoz-write <sujet>` | Écrit un article complet |
+| `/sumoz-analyze <fichier>` | Note un article sur 100 et liste les corrections |
+| `/sumoz-rewrite <fichier>` | Réécrit et optimise un article existant |
+| `/sumoz-rater <url ou fichier>` | Note une page à la manière d'un Quality Rater |
+| `/sumoz-brief <sujet>` | Prépare un brief de contenu |
+| `/sumoz-strategy` | Construit une stratégie éditoriale |
+
+La liste complète :
+
+```powershell
+& "$env:USERPROFILE\.claude\skills\sumoz\bin\sumoz.exe" commands
+```
+
+## Mise à jour
+
+Téléchargez la nouvelle version de `sumoz.exe` et relancez
+`.\sumoz.exe install`, puis redémarrez Claude Code.
+
+## Désinstallation
+
+```powershell
+& "$env:USERPROFILE\.claude\skills\sumoz\bin\sumoz.exe" uninstall
+```
+
+## Vérifier le téléchargement
+
+Chaque version est publiée avec un fichier `sumoz.exe.sha256`. Pour comparer :
+
+```powershell
+Get-FileHash .\sumoz.exe -Algorithm SHA256
+```
+
+## Fonctions optionnelles
+
+Certaines commandes utilisent vos propres comptes et clés, et demandent
+toujours votre accord avant un appel payant :
+
+- images générées et audio : une clé d'API Gemini ;
+- données Google (`/sumoz-google`) : vos identifiants Google ;
+- `/sumoz-notebooklm` : un navigateur Chrome ou Edge et votre compte Google.
+
+Tout le reste fonctionne sans aucune clé.
