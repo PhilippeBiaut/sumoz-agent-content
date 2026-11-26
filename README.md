@@ -75,6 +75,28 @@ Depuis une version plus ancienne (0.1.0 ou 0.1.1), téléchargez la nouvelle
 version de `sumoz.exe` et relancez `.\sumoz.exe install`, puis redémarrez
 Claude Code.
 
+## Claude Code dans le cloud
+
+Une session Claude Code sur le web tourne sous Linux et ne charge que les
+skills présentes dans le dépôt. À partir de la version 0.1.4, installez donc
+sumoz dans le dépôt, depuis votre poste :
+
+```powershell
+& "$env:USERPROFILE\.claude\skills\sumozin\sumoz.exe" install --project C:\cheminers\mon-depot
+```
+
+Commitez et poussez le dossier `.claude`, puis ouvrez le dépôt dans Claude Code
+sur le web. Au démarrage de la session, un hook télécharge le binaire Linux de
+la même version et vérifie son empreinte. Sur votre poste, ce hook ne fait rien.
+
+Les commandes qui lisent des sites (`/sumoz-rater`, `/sumoz-rater-sitemap`, la
+recherche) demandent que l'environnement cloud ait un accès réseau complet, ou
+que les domaines à lire y soient autorisés. Par défaut, seuls GitHub et les
+registres de paquets sont joignables.
+
+Après chaque mise à jour de sumoz, relancez la commande et commitez. Pour
+retirer sumoz du dépôt : la même commande avec `uninstall --project`.
+
 ## Désinstallation
 
 ```powershell
