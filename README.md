@@ -82,7 +82,7 @@ skills présentes dans le dépôt. À partir de la version 0.1.4, installez donc
 sumoz dans le dépôt, depuis votre poste :
 
 ```powershell
-& "$env:USERPROFILE\.claude\skills\sumozin\sumoz.exe" install --project C:\cheminers\mon-depot
+& "$env:USERPROFILE\.claude\skills\sumoz\bin\sumoz.exe" install --project C:\chemin\vers\mon-depot
 ```
 
 Commitez et poussez le dossier `.claude`, puis ouvrez le dépôt dans Claude Code
