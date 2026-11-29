@@ -50,6 +50,7 @@ la commande à lancer.
 | `/sumoz-rewrite <fichier>` | Réécrit et optimise un article existant |
 | `/sumoz-rater <url ou fichier>` | Note une page à la manière d'un Quality Rater |
 | `/sumoz-rater-sitemap <url du sitemap>` | Note les pages d'un sitemap et livre un classeur Excel |
+| `/sumoz-lexique <url du sitemap>` | Construit un lexique de A à Z à partir des pages d'un site |
 | `/sumoz-brief <sujet>` | Prépare un brief de contenu |
 | `/sumoz-strategy` | Construit une stratégie éditoriale |
 
